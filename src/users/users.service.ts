@@ -111,7 +111,12 @@ export class UsersService {
     if (!user) {
       throw new BadRequestException('User not found');
     }
-    this.repo.assign(user, updateUserDto);
+    const { username, email, password } = updateUserDto;
+    this.repo.assign(user, {
+      ...(username === undefined ? {} : { username }),
+      ...(email === undefined ? {} : { email }),
+      ...(password === undefined ? {} : { password }),
+    });
     await this.em.flush();
     this.logger.log('User updated', user);
     return user;
